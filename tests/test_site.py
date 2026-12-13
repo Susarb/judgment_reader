@@ -121,10 +121,10 @@ class Site(unittest.TestCase):
             self.assertFalse(re.search(r"url\(\s*['\"]?https?:", page), path)
             self.assertNotIn("fonts.googleapis", page, path)
 
-    def test_every_page_asks_not_to_be_indexed_until_go_live(self):
-        self.assertTrue(reader.NOINDEX)
+    def test_every_page_may_be_indexed_after_go_live(self):
+        self.assertFalse(reader.NOINDEX)
         for path, page in self.pages.items():
-            self.assertIn("<meta name=robots content='noindex, nofollow'>", page, path)
+            self.assertNotIn("noindex", page, path)
 
     def test_house_rules(self):
         for path, page in self.pages.items():

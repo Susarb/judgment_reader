@@ -1049,9 +1049,9 @@ document.querySelectorAll('.tensor').forEach(function(t){
 # (names, nucleus text, values, hashes) is left exactly as published.
 
 
-# No site goes live until the first book is published. Until then the registry
-# page asks search engines not to index it. Set to False at go-live.
-NOINDEX = True
+# The site went live on 13 December 2026: pages may be indexed. (Before go-live
+# this was True and every page asked search engines not to index it.)
+NOINDEX = False
 
 MARK_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mark")
 MARK_RED = "Beier_GC_Judgment_Tensor_Mark_Red_V1_0_20261202.svg"
