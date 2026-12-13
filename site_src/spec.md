@@ -1,6 +1,6 @@
 # The Judgment Protocol: Specification v2.0
 
-Published [GO-LIVE DATE] December 2026. Formerly the Beier Protocol. Created by Gregory Caldwell Beier, ORCID 0009-0008-3263-2447. The specification is licensed CC BY 4.0. Entries are CC0.
+Published 13 December 2026. Formerly the Beier Protocol. Created by Gregory Caldwell Beier, ORCID 0009-0008-3263-2447. The specification is licensed CC BY 4.0. Entries are CC0.
 
 **Status.** This specification is at version 2.0, with one reader and registry implementation, at github.com/somewiktadmin/judgment_reader. A standard is what it becomes when a second party implements it. The record format follows the deposited specification 2026bc (https://doi.org/10.5281/zenodo.21198473). Where this page and 2026bc differ, this page is wrong and will be corrected.
 
@@ -125,4 +125,4 @@ data: https://doi.org/10.5281/zenodo.0000000
 - Entries: CC0.
 - The reader, registry and terminal code: GNU AGPL v3.
 
-Judgment Protocol specification first published 10 November 2025, as the Beier Protocol specification. Version 2.0, [GO-LIVE DATE] December 2026. The November 2025 text, v1.2, is kept whole at https://judgmentprotocol.org/archive/v1.2.
+Judgment Protocol specification first published 10 November 2025, as the Beier Protocol specification. Version 2.0, 13 December 2026. The November 2025 text, v1.2, is kept whole at https://judgmentprotocol.org/archive/v1.2.

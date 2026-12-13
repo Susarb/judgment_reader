@@ -159,7 +159,7 @@ class Site(unittest.TestCase):
         source = build_site.read_source("archive_v1_2.md")
         page = self.pages["archive/v1.2/index.html"]
         self.assertEqual(drop_list_marks(words_of_page(page)), drop_list_marks(words_of_source(source)))
-        self.assertLess(page.index("Archived [go-live date]."),
+        self.assertLess(page.index("Archived 13 December 2026."),
                         page.index("The Beier Protocol: Specification v1.2"))
         self.assertIn("position*entry*date", page)
         self.assertIn("https://judgmentprotocol.org/spec", page)
