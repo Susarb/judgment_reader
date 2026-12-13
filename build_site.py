@@ -33,7 +33,7 @@ import reader  # the stylesheet, the mark and the do-not-index switch live there
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "site_src")
-REPO = "https://github.com/somewiktadmin/judgment_reader"
+REPO = reader.SOURCE   # the code running at judgmentprotocol.org
 
 EXTRA_CSS = """
 .prose>*{max-width:44rem}
@@ -166,13 +166,13 @@ def shell(title, body, depth, prose=False, css="", tail="", noindex=None, foot="
             "<a class=mark-top href='%s'>%s</a>%s"
             "%s"
             "<footer>%sjudgment protocol. reader, registry and terminal source: "
-            "<a href='%s'>github.com/somewiktadmin/judgment_reader</a>, "
+            "<a href='%s'>%s</a>, "
             "copyright 2026 susarb llc, gnu agpl v3</footer></main></html>\n" % (
                 html.escape(title), up,
                 "<meta name=robots content='noindex, nofollow'>"
                 if (reader.NOINDEX if noindex is None else noindex) else "",
                 reader.PAGE_CSS, EXTRA_CSS + css, " class=prose" if prose else "",
-                up, reader.LOGO_IMG % up, nav, body, foot, REPO)).replace(
+                up, reader.LOGO_IMG % up, nav, body, foot, REPO, reader.SOURCE_TEXT)).replace(
                     "</main></html>", "</main>%s</html>" % tail)
 
 

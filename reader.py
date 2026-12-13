@@ -1053,6 +1053,11 @@ document.querySelectorAll('.tensor').forEach(function(t){
 # this was True and every page asked search engines not to index it.)
 NOINDEX = False
 
+# Where the code running at judgmentprotocol.org is published, as the AGPL asks: every page's
+# footer links here. Written by Connel H. E. MacKenzie; see the README for the repository's origin.
+SOURCE = "https://github.com/Susarb/judgment_reader"
+SOURCE_TEXT = "github.com/susarb/judgment_reader"
+
 MARK_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mark")
 MARK_RED = "Beier_GC_Judgment_Tensor_Mark_Red_V1_0_20261202.svg"
 MARK_WHITE_ON_RED = "Beier_GC_Judgment_Tensor_Mark_White_On_Red_V1_0_20261202.svg"
@@ -1333,9 +1338,8 @@ def render(model, export_hash):
 
     out.append("<footer>full store: <a href=export.json>export.json</a> "
                "(sha-256 <code>%s</code>) · reader source: "
-               "<a href='https://github.com/somewiktadmin/judgment_reader'>"
-               "github.com/somewiktadmin/judgment_reader</a>, copyright 2026 susarb llc, gnu agpl v3</footer>"
-               "</main>" % export_hash)
+               "<a href='%s'>%s</a>, copyright 2026 susarb llc, gnu agpl v3</footer>"
+               "</main>" % (export_hash, SOURCE, SOURCE_TEXT))
     out.append("<script>" + PAGE_JS + "</script></html>")
     return "\n".join(out)
 

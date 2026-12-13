@@ -56,4 +56,6 @@ On the day the site goes live: fill `[GO-LIVE DATE]` in `site_src/spec.md` (two 
 
 Author: Connel H. E. MacKenzie. Copyright (C) 2026 Susarb LLC
 
+This repository, Susarb/judgment_reader, is the code running at judgmentprotocol.org, and every page's footer links here. It began on 13 December 2026 as a copy, with its full history, of Connel's repository github.com/somewiktadmin/judgment_reader at v0.5.10 (commit 7e41181).
+
 The reader, registry and terminal code are licensed under the GNU Affero General Public License, version 3. See `LICENSE`.

@@ -134,6 +134,13 @@ class Site(unittest.TestCase):
             text = " ".join(words_of_page(self.pages[path]))
             self.assertEqual(text, text.lower(), path)
 
+    def test_every_footer_links_the_source_of_the_code_running(self):
+        self.assertEqual(build_site.REPO, reader.SOURCE)
+        for path, page in self.pages.items():
+            foot = page[page.index("<footer>"):]
+            self.assertIn("<a href='%s'>%s</a>" % (reader.SOURCE, reader.SOURCE_TEXT), foot, path)
+            self.assertNotIn("somewiktadmin", foot, path)
+
     def test_links_are_relative_so_the_site_works_at_any_address(self):
         self.assertIn("<a href='./spec/'>specification</a>", self.pages["index.html"])
         self.assertIn("<a href='../registry/'>registry</a>", self.pages["spec/index.html"])
@@ -301,7 +308,7 @@ class TerminalDraft(unittest.TestCase):
 
     def test_the_terminal_footer_says_the_rules_are_shared_by_the_vectors(self):
         said = ("this page checks an entry by the same rules as the reader. both are tested against "
-                "one file of cases, <a href='https://github.com/somewiktadmin/judgment_reader/blob/main/"
+                "one file of cases, <a href='https://github.com/Susarb/judgment_reader/blob/main/"
                 "tests/vectors.json'>tests/vectors.json</a>.")
         for path, page in self.pages.items():
             foot = page[page.index("<footer>"):]
