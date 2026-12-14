@@ -34,6 +34,7 @@ import reader  # the stylesheet, the mark and the do-not-index switch live there
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "site_src")
 REPO = reader.SOURCE   # the code running at judgmentprotocol.org
+SITE = "https://judgmentprotocol.org/"   # the address the sitemap and robots.txt name
 
 EXTRA_CSS = """
 .prose>*{max-width:44rem}
@@ -370,6 +371,16 @@ def build(out_dir):
     # the header logo, and the specification's Markdown source beside its page
     shutil.copyfile(os.path.join(SRC, "logo.svg"), os.path.join(out_dir, "logo.svg"))
     shutil.copyfile(os.path.join(SRC, "spec.md"), os.path.join(out_dir, "spec", "spec.md"))
+    # for search engines: every page, plus the registry the reader writes beside them, and a
+    # robots.txt that names the sitemap. A sitemap's addresses must be whole, so these two
+    # files carry the site's address; the pages themselves keep their relative links.
+    urls = [SITE + path[:-len("index.html")] for path in sorted(pages)] + [SITE + "registry/"]
+    with open(os.path.join(out_dir, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + "".join("  <url><loc>%s</loc></url>\n" % u for u in urls) + "</urlset>\n")
+    with open(os.path.join(out_dir, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write("User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % SITE)
     return sorted(pages)
 
 

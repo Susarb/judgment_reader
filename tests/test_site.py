@@ -121,6 +121,16 @@ class Site(unittest.TestCase):
             self.assertFalse(re.search(r"url\(\s*['\"]?https?:", page), path)
             self.assertNotIn("fonts.googleapis", page, path)
 
+    def test_the_sitemap_lists_every_page_and_the_registry_and_robots_names_it(self):
+        with open(os.path.join(self.tmp.name, "sitemap.xml"), encoding="utf-8") as f:
+            locs = re.findall(r"<loc>([^<]*)</loc>", f.read())
+        self.assertEqual(locs, ["https://judgmentprotocol.org/" + p for p in
+                                ["archive/v1.2/", "", "spec/", "terminal/form/", "terminal/", "registry/"]])
+        with open(os.path.join(self.tmp.name, "robots.txt"), encoding="utf-8") as f:
+            robots = f.read()
+        self.assertIn("Sitemap: https://judgmentprotocol.org/sitemap.xml", robots)
+        self.assertNotIn("Disallow: /\n", robots)
+
     def test_every_page_may_be_indexed_after_go_live(self):
         self.assertFalse(reader.NOINDEX)
         for path, page in self.pages.items():
