@@ -131,6 +131,16 @@ class Site(unittest.TestCase):
         self.assertIn("Sitemap: https://judgmentprotocol.org/sitemap.xml", robots)
         self.assertNotIn("Disallow: /\n", robots)
 
+    def test_every_page_names_its_address_a_description_and_the_card(self):
+        for path, page in self.pages.items():
+            here = "https://judgmentprotocol.org/" + path[:-len("index.html")]
+            self.assertIn("<link rel=canonical href='%s'>" % here, page, path)
+            self.assertIn("<meta property='og:url' content='%s'>" % here, page, path)
+            self.assertRegex(page, r"<meta name=description content='[^']{40,}'>", path)
+            self.assertIn("<meta property='og:image' content='https://judgmentprotocol.org/card.png'>", page, path)
+            self.assertEqual(page.count("<title>"), 1, path)
+        self.assertTrue(os.path.exists(os.path.join(self.tmp.name, "card.png")))
+
     def test_every_page_may_be_indexed_after_go_live(self):
         self.assertFalse(reader.NOINDEX)
         for path, page in self.pages.items():

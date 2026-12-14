@@ -1053,6 +1053,31 @@ document.querySelectorAll('.tensor').forEach(function(t){
 # this was True and every page asked search engines not to index it.)
 NOINDEX = False
 
+# For search engines and shared links: each page names its own whole address, a one-line
+# description and a card image (the red mark, a file of this site). These are the only whole
+# addresses in a page's head; every link a reader follows stays relative.
+SITE = "https://judgmentprotocol.org/"
+CARD = ("card.png", 1200, 630)
+
+
+def head_meta(path, title, desc):
+    """path is the page's place under SITE, e.g. "" or "spec/"."""
+    url, e = SITE + path, lambda t: html.escape(t, quote=True)
+    img = SITE + CARD[0]
+    return ("<meta name=description content='%s'><link rel=canonical href='%s'>"
+            "<meta property='og:type' content='website'><meta property='og:site_name' content='judgment protocol'>"
+            "<meta property='og:title' content='%s'><meta property='og:description' content='%s'>"
+            "<meta property='og:url' content='%s'><meta property='og:image' content='%s'>"
+            "<meta property='og:image:width' content='%d'><meta property='og:image:height' content='%d'>"
+            "<meta property='og:image:alt' content='the judgment protocol mark: a hexagon around a starburst'>"
+            "<meta name='twitter:card' content='summary_large_image'><meta name='twitter:title' content='%s'>"
+            "<meta name='twitter:description' content='%s'><meta name='twitter:image' content='%s'>" % (
+                e(desc), e(url), e(title), e(desc), e(url), e(img), CARD[1], CARD[2], e(title), e(desc), e(img)))
+
+
+REGISTRY_DESC = ("judgments read from each participant's own page, exactly as published, each drawn as "
+                 "its record. no ranking, no scores.")
+
 # Where the code running at judgmentprotocol.org is published, as the AGPL asks: every page's
 # footer links here. Written by Connel H. E. MacKenzie; see the README for the repository's origin.
 SOURCE = "https://github.com/Susarb/judgment_reader"
@@ -1133,6 +1158,7 @@ def render(model, export_hash):
     out = ["<!doctype html><html lang=en><meta charset=utf-8>"
            "<meta name=viewport content='width=device-width,initial-scale=1'>"
            "<title>judgment protocol registry</title>"
+           + head_meta("registry/", "judgment protocol registry", REGISTRY_DESC) +
            "<link rel=icon type='image/svg+xml' href=favicon.svg>" + (
                "<meta name=robots content='noindex, nofollow'>" if NOINDEX else "") +
            "<style>" + PAGE_CSS + "</style><main>"

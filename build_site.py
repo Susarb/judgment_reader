@@ -34,7 +34,20 @@ import reader  # the stylesheet, the mark and the do-not-index switch live there
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "site_src")
 REPO = reader.SOURCE   # the code running at judgmentprotocol.org
-SITE = "https://judgmentprotocol.org/"   # the address the sitemap and robots.txt name
+SITE = reader.SITE   # the address the sitemap, robots.txt and each page's head name
+# each page's one-line description, for search results and shared links
+DESCRIPTIONS = {
+    "index.html": ("a plain-text convention for publishing a judgment with your name, your reasoning and "
+                   "the time you made it. you publish on your own site."),
+    "spec/index.html": ("The Judgment Protocol, specification v2.0: a publishing convention for judgments, "
+                        "in plain UTF-8 text, published on your own site. No official scorer; entries are not edited."),
+    "archive/v1.2/index.html": ("Version 1.2 of the specification, as published in November 2025 under the name "
+                                "Beier Protocol, kept whole. Version 2.0 replaced it on 13 December 2026."),
+    "terminal/index.html": ("write a judgment protocol entry on your own machine. nothing you type leaves the page: "
+                            "no account, no upload."),
+    "terminal/form/index.html": ("the plain form for writing a judgment protocol entry. nothing you type leaves "
+                                 "the page: no account, no upload."),
+}
 
 EXTRA_CSS = """
 .prose>*{max-width:44rem}
@@ -362,6 +375,9 @@ def build(out_dir):
              "archive/v1.2/index.html": archive(), "terminal/index.html": terminal(),
              "terminal/form/index.html": terminal_form()}
     for path, page in pages.items():
+        title = re.search(r"<title>([^<]*)</title>", page)
+        page = page.replace(title.group(0), title.group(0) + reader.head_meta(
+            path[:-len("index.html")], html.unescape(title.group(1)), DESCRIPTIONS[path]), 1)
         full = os.path.join(out_dir, path)
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "w", encoding="utf-8") as f:
@@ -370,6 +386,7 @@ def build(out_dir):
         f.write(reader.favicon())
     # the header logo, and the specification's Markdown source beside its page
     shutil.copyfile(os.path.join(SRC, "logo.svg"), os.path.join(out_dir, "logo.svg"))
+    shutil.copyfile(os.path.join(SRC, reader.CARD[0]), os.path.join(out_dir, reader.CARD[0]))
     shutil.copyfile(os.path.join(SRC, "spec.md"), os.path.join(out_dir, "spec", "spec.md"))
     # for search engines: every page, plus the registry the reader writes beside them, and a
     # robots.txt that names the sitemap. A sitemap's addresses must be whole, so these two
