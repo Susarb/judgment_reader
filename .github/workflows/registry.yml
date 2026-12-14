@@ -4,7 +4,7 @@ name: Registry
 
 on:
   schedule:
-    - cron: "8 10 * * *"   # daily, 10:17 UTC (00:17 in Hawaii)
+    - cron: "8 10 * * *"   # daily, 10:08 UTC (00:08 in Hawaii)
   workflow_dispatch:         # lets you start a run by hand from the Actions tab
   push:
     branches: [main]
