@@ -174,6 +174,10 @@ class Site(unittest.TestCase):
         self.assertEqual(len(re.findall(r"<a href=", page[page.index("<p class=three>"):
                                                              page.index("<p class=status-line>")])), 3)
         self.assertIn("nothing is uploaded here.", page)
+        # after the status line, one line naming the book, linked to its free edition at the library
+        self.assertIn("<p class=book-line>the book: <a href='https://library.susarb.com/the-price-libertarian/'>"
+                      "the price libertarian: why ai needs free market prices</a>, free to read.</p>", page)
+        self.assertLess(page.index("<p class=status-line>"), page.index("<p class=book-line>"))
 
     def test_the_specification_is_served_as_written(self):
         source = build_site.read_source("spec.md")

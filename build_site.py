@@ -34,6 +34,7 @@ import reader  # the stylesheet, the mark and the do-not-index switch live there
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "site_src")
 REPO = reader.SOURCE   # the code running at judgmentprotocol.org
+BOOK_URL = "https://library.susarb.com/the-price-libertarian/"   # the book, free to read, linked from the home page
 SITE = reader.SITE   # the address the sitemap, robots.txt and each page's head name
 # each page's one-line description, for search results and shared links
 DESCRIPTIONS = {
@@ -66,6 +67,7 @@ EXTRA_CSS = """
 border-radius:0 6px 6px 0}
 .three{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-size:1.15rem;font-weight:600;margin:1.6rem 0 0}
 .status-line{color:var(--soft);font-size:.9rem;margin:1.4rem 0 0;max-width:34rem}
+.book-line{color:var(--soft);font-size:.9rem;margin:.6rem 0 0;max-width:34rem}
 .toc .src{margin:.7rem 0 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:560px){.toc ol{columns:1}}
@@ -200,7 +202,10 @@ def home():
         "<p class=three><a href='spec/'>specification</a><a href='registry/'>registry</a>"
         "<a href='terminal/'>write an entry</a></p>"
         "<p class=status-line>specification 2.0. one registry. no accounts. no official scorer. "
-        "nothing is uploaded here.</p>"), 0)
+        "nothing is uploaded here.</p>"
+        # the book, by its address at the library (a link out, nothing loaded from there)
+        "<p class=book-line>the book: <a href='%s'>the price libertarian: why ai needs free market prices</a>, "
+        "free to read.</p>" % BOOK_URL), 0)
 
 
 def read_source(name):
